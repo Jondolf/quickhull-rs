@@ -12,8 +12,8 @@ categories = ["algorithms", "mathematics", "game-development"]
 
 [dependencies]
 # Math
-glam = "0.32"
-glam_matrix_extras = "0.3"
+glam = "0.33"
+glam_matrix_extras = "0.4"
 robust = "1.1.0"
 approx = "0.5"
 thiserror = "2.0"
@@ -23,7 +23,7 @@ foldhash = "0.2"
 hashbrown = "0.17"
 
 [dev-dependencies]
-bevy = "0.19"
+bevy = "0.20"
 rand = "0.10"
 
 # Enable a small amount of optimization in the dev profile.
