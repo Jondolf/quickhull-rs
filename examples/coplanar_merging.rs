@@ -120,7 +120,10 @@ fn render_hull(
 
     // Get all vertices from the loaded scene.
     point_cloud.clear();
-    for mesh in mesh_query.iter_many(child_query.iter_descendants(point_cloud_entity)) {
+    for mesh in mesh_query
+        .iter_many(child_query.iter_descendants(point_cloud_entity))
+        .matched()
+    {
         let mesh = meshes.get(mesh.id()).unwrap();
         let vertex_positions = mesh.attribute(Mesh::ATTRIBUTE_POSITION).unwrap();
         let vertex_positions = vertex_positions.as_float3().unwrap();

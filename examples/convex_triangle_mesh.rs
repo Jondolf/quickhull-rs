@@ -204,7 +204,7 @@ fn render_convex_hulls(
 
         let (vertices, indices) = hull.into_parts();
 
-        for handle in hull_query.iter_many(children) {
+        for handle in hull_query.iter_many(children).matched() {
             let Some(mut mesh) = meshes.get_mut(handle) else {
                 continue;
             };

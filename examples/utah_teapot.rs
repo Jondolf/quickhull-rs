@@ -72,7 +72,10 @@ fn on_scene_ready(
 ) {
     // Get all vertices from the loaded scene.
     let mut points = Vec::new();
-    for mesh in mesh_query.iter_many(child_query.iter_descendants(ready.entity)) {
+    for mesh in mesh_query
+        .iter_many(child_query.iter_descendants(ready.entity))
+        .matched()
+    {
         let mesh = meshes.get(mesh.id()).unwrap();
         let vertex_positions = mesh.attribute(Mesh::ATTRIBUTE_POSITION).unwrap();
         let vertex_positions = vertex_positions.as_float3().unwrap();
